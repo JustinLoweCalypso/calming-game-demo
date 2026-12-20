@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pulls new commits from GitHub and applies them. Run every 2 minutes by cron (see pi/install.sh).
+# Pulls new commits from GitHub and applies them. Run it by hand when you want an update:  bash pi/update.sh
 # A change to the site/ folder shows up immediately (it's served straight from disk);
 # a change to docker-compose.yml or pi/nginx.conf restarts the web server.
 set -euo pipefail
@@ -9,7 +9,10 @@ branch=$(git rev-parse --abbrev-ref HEAD)
 git fetch --quiet origin "$branch"
 local_rev=$(git rev-parse HEAD)
 remote_rev=$(git rev-parse "origin/$branch")
-[ "$local_rev" = "$remote_rev" ] && exit 0
+if [ "$local_rev" = "$remote_rev" ]; then
+    echo "Already up to date ($branch, ${local_rev:0:7})."
+    exit 0
+fi
 
 changed=$(git diff --name-only "$local_rev" "$remote_rev")
 if ! git merge --ff-only --quiet "origin/$branch"; then

@@ -34,5 +34,5 @@ Things to set up once, in this order. About 20 minutes.
 | **Commit** | A saved change, with a short note. |
 | **Branch** | A separate line of work, so changes don't touch the real thing until you're ready. |
 | **Pull request (PR)** | "Here's my change. Have a look and merge it if you're happy." |
-| **Merge** | Accept the change into `main`. Your Pi picks it up within 2 minutes. |
+| **Merge** | Accept the change into `main`. Your Pi picks it up when you run `bash pi/update.sh` on it. |
 | **Tailscale / tailnet** | A private network between your own devices, wherever they are. |
