@@ -18,7 +18,7 @@ Things to set up once, in this order. About 20 minutes.
 ## 4. Tailscale (reach your Pi from your phone, anywhere)
 1. Install **Tailscale** on your **iPhone** (App Store) and **Mac** (Mac App Store or tailscale.com/download).
 2. Sign in with **GitHub** (the account from step 1), so it's one login for both.
-3. Your Pi joins the same account during setup. It then shows up in the Tailscale app, and its `http://100.x.y.z:8080` address works from your phone even on mobile data.
+3. Your Pi joins the same account during setup. It then shows up in the Tailscale app, and its `http://100.x.y.z:8080` address (or the port `install.sh` printed) works from your phone even on mobile data.
 4. Optional: in the Tailscale admin console, **share** your Pi with Justin so he can help remotely.
 
 ## 5. GitHub Desktop (optional, to see files on your Mac)

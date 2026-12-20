@@ -5,6 +5,7 @@ A small website that runs on a Raspberry Pi at home. The person working on it is
 ## How it works
 - Everything visible is in **`site/`**: plain HTML, CSS and JavaScript. No build step, no frameworks, no npm. `site/index.html` is the home page; more files (e.g. `site/game.js`, `site/style.css`) are fine.
 - The Pi serves `site/` with nginx (see `docker-compose.yml`) and pulls new commits from GitHub **only when the person runs `bash pi/update.sh` on the Pi** (there is no automatic check). So merging to `main` and then running that command publishes the change.
+- Several projects made from this starter can share one Pi: `pi/install.sh` gives each its own Docker name (from its folder) and a free port, saved in `.env` on the Pi. Don't hard-code port 8080 in the site or docs.
 - People mostly open it **on a phone**: design mobile-first, use big touch targets, and make sure it works with touch as well as a mouse.
 
 ## Rules

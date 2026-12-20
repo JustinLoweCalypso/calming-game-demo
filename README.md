@@ -15,11 +15,21 @@ A template for building a small website with **Claude Code** and running it on a
 4. On the Pi, run `bash pi/update.sh` in the repo folder. It's live straight away.
 
 ## Put it on a Pi (once)
-Set the Pi up with [docs/pi-setup.md](docs/pi-setup.md) (flash, SSH, Tailscale, Docker). Then, on the Pi:
+Set the Pi up with [docs/pi-setup.md](docs/pi-setup.md) (flash, SSH, Tailscale, Docker). Then paste this into an SSH session on the Pi, with your names filled in. It downloads the project (or updates it, if it's already there) and starts it:
 ```bash
-git clone https://github.com/<your-github-name>/<your-repo>.git && cd <your-repo> && bash pi/install.sh
+cd ~ && \
+if [ -d <your-repo>/.git ]; then
+  cd <your-repo> && bash pi/update.sh
+else
+  git clone https://github.com/<your-github-name>/<your-repo>.git && cd <your-repo>
+fi && \
+bash pi/install.sh
 ```
-It prints the address to open. If you made the repo **private**, the Pi needs a read-only "deploy key" to download it; ask for help with that.
+It prints the address to open.
+
+**More than one project on the same Pi?** That's fine. Each project gets its own folder, its own name in Docker, and the first free port from 8080 up (it skips ports any other app is using). The port is saved in the project's `.env` file, so it stays the same next time. `install.sh` lists the other sites it found, and `docker ps` shows everything running.
+
+**Updates are on demand:** the Pi doesn't check GitHub by itself. Run `bash pi/update.sh` in the project folder when you want the latest version. If you made the repo **private**, the Pi needs a read-only "deploy key" to download it; ask for help with that.
 
 ## What's where
 | Path | What |
@@ -31,7 +41,8 @@ It prints the address to open. If you made the repo **private**, the Pi needs a 
 
 ## Handy on the Pi
 ```bash
-cd ~/<your-repo> && docker compose ps        # is the web server running?
+cd ~/<your-repo> && docker compose ps        # is the web server running? (shows its port)
+docker ps                                    # every site and app running in Docker on this Pi
 cd ~/<your-repo> && bash pi/update.sh        # get the latest version from GitHub
 ```
 

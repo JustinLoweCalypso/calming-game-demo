@@ -1,5 +1,5 @@
-# Serves the site/ folder on the Pi. Change the port with WEB_PORT in a .env file (default 8080).
-name: pi-web-starter
+# Serves the site/ folder on the Pi. pi/install.sh writes a .env file with this project's name and a free port
+# (WEB_PORT), so several projects made from this starter can run on one Pi side by side.
 
 services:
   web:
