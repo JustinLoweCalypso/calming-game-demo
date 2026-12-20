@@ -54,7 +54,8 @@ else
 fi
 
 set_env WEB_PORT "$port"
-docker compose up -d --remove-orphans
+# Always build the web server fresh, so nothing half-made from an earlier try can hang around.
+docker compose up -d --remove-orphans --force-recreate
 
 # Older versions of this script checked GitHub every 2 minutes with a cron job. Remove this project's one if it's
 # there, and keep every other job. (A brand-new Pi has no crontab yet: "crontab -l" fails, which is fine.)
