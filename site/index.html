@@ -33,9 +33,34 @@
   <div class="grid board" id="board"></div>
 
   <footer>
+    <button type="button" class="quiet" id="sound-btn">♪ Sound off</button>
     <button type="button" class="quiet" id="restart">Start over</button>
   </footer>
 </main>
+
+<dialog id="sound-panel" aria-labelledby="sound-title">
+  <form method="dialog" class="sound-form">
+    <h2 id="sound-title">Sound</h2>
+    <p class="hint">Turn your phone's volume down first. Music starts quietly and fades in slowly.</p>
+    <fieldset class="tracks">
+      <legend>Music</legend>
+      <label><input type="radio" name="track" value="off" checked> Off</label>
+      <label><input type="radio" name="track" value="pads"> Soft pads</label>
+      <label><input type="radio" name="track" value="chimes"> Gentle chimes</label>
+      <label><input type="radio" name="track" value="waves"> Ocean waves</label>
+    </fieldset>
+    <label class="volume-row" for="volume"><span>Volume</span> <output id="volume-value">20%</output></label>
+    <input type="range" id="volume" min="0" max="100" step="5" value="20">
+    <div class="vol-warning" id="vol-warning" hidden>
+      <p>That's above 30%. Check your phone's own volume is low, so the music isn't a surprise.</p>
+      <div class="warn-buttons" id="warn-buttons" hidden>
+        <button type="button" class="primary" id="play-safe">Play at 30%</button>
+        <button type="button" class="quiet" id="play-anyway">Play anyway</button>
+      </div>
+    </div>
+    <button class="primary done" value="done">Done</button>
+  </form>
+</dialog>
 
 <section class="breathe" id="breathe" hidden aria-live="polite">
   <p class="breathe-level" id="breathe-level">Level 2</p>
@@ -44,6 +69,7 @@
   <p class="breathe-count" id="breathe-count">Breath 1 of 3</p>
 </section>
 
+<script src="sound.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

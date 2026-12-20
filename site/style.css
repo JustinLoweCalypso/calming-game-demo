@@ -114,7 +114,7 @@ body {
   50% { transform: scale(1.12); box-shadow: 0 0 0 10px color-mix(in srgb, var(--c5) 30%, transparent); }
 }
 
-footer { margin-top: auto; padding-top: 8px; }
+footer { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 button.quiet {
   font: inherit; font-size: 15px;
   color: var(--muted);
@@ -125,6 +125,54 @@ button.quiet {
   min-height: 48px;
   cursor: pointer;
 }
+
+button.primary {
+  font: inherit; font-size: 16px; font-weight: 600;
+  color: #24262b;               /* dark text on a pastel button reads well in light and dark mode */
+  background: var(--c2);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+/* The Sound panel */
+#sound-panel {
+  width: min(92vw, 400px);
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+}
+#sound-panel::backdrop { background: rgba(20, 20, 30, .35); }
+.sound-form { display: flex; flex-direction: column; gap: 12px; padding: 20px; text-align: left; }
+.sound-form h2 { margin: 0; font-size: 22px; font-weight: 600; }
+.hint { margin: 0; color: var(--muted); font-size: 15px; }
+.tracks { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tracks legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.tracks label {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 0 14px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--ring);
+  cursor: pointer;
+}
+.tracks label:has(input:checked) { box-shadow: inset 0 0 0 2.5px var(--c5); }
+.tracks input { width: 22px; height: 22px; margin: 0; accent-color: #8a6fc4; }
+.volume-row { display: flex; justify-content: space-between; font-weight: 600; margin-top: 4px; }
+#volume { width: 100%; height: 44px; margin: 0; accent-color: #8a6fc4; }
+.vol-warning {
+  background: color-mix(in srgb, var(--c4) 35%, var(--card));
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.vol-warning p { margin: 0; font-size: 15px; }
+.warn-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.warn-buttons[hidden], .vol-warning[hidden] { display: none; }
+.done { align-self: stretch; margin-top: 4px; }
 
 /* The Breathe screen between levels */
 .breathe {
