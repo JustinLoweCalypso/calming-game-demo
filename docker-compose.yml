@@ -1,0 +1,13 @@
+# Serves the site/ folder on the Pi. Change the port with WEB_PORT in a .env file (default 8080).
+name: pi-web-starter
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./pi/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    mem_limit: 64m

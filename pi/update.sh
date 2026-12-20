@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Pulls new commits from GitHub and applies them. Run every 2 minutes by cron (see pi/install.sh).
+# A change to the site/ folder shows up immediately (it's served straight from disk);
+# a change to docker-compose.yml or pi/nginx.conf restarts the web server.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+branch=$(git rev-parse --abbrev-ref HEAD)
+git fetch --quiet origin "$branch"
+local_rev=$(git rev-parse HEAD)
+remote_rev=$(git rev-parse "origin/$branch")
+[ "$local_rev" = "$remote_rev" ] && exit 0
+
+changed=$(git diff --name-only "$local_rev" "$remote_rev")
+if ! git merge --ff-only --quiet "origin/$branch"; then
+    echo "$(date '+%F %T') local changes block the update; run 'git status' on the Pi" >&2
+    exit 1
+fi
+echo "$(date '+%F %T') updated ${local_rev:0:7} -> ${remote_rev:0:7}"
+
+if echo "$changed" | grep -qE '^(docker-compose\.yml|pi/nginx\.conf)$'; then
+    docker compose up -d --remove-orphans
+    docker compose restart web
+    echo "$(date '+%F %T') web server restarted"
+fi

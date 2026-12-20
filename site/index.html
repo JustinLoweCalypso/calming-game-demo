@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello from my Pi</title>
+<style>
+  :root { --bg:#f4f1ec; --card:#fffdf9; --ink:#2b2a28; --muted:#706b63; --accent:#6c8ebf; --accent2:#c89fb8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181d; --card:#1f232a; --ink:#e9e6e1; --muted:#a29d95; --accent:#8fb0e0; --accent2:#d9b3cb; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+         font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:16px; }
+  main { max-width:560px; width:100%; background:var(--card); border-radius:20px; padding:28px 24px;
+         box-shadow:0 10px 40px rgba(0,0,0,.08); text-align:center; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  p { color:var(--muted); margin:8px 0; }
+  .dots { display:flex; justify-content:center; gap:12px; margin:18px 0 6px; }
+  .dot { width:18px; height:18px; border-radius:50%; background:var(--accent); animation:breathe 4s ease-in-out infinite; }
+  .dot:nth-child(2) { background:var(--accent2); animation-delay:.6s; }
+  .dot:nth-child(3) { animation-delay:1.2s; }
+  @keyframes breathe { 0%,100% { transform:scale(.7); opacity:.55; } 50% { transform:scale(1.25); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
+  code { background:rgba(127,127,127,.15); padding:1px 6px; border-radius:6px; font-size:.9em; }
+  small { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <h1>Hello from my Raspberry Pi 👋</h1>
+  <p>This page is served by a tiny computer at home. It updates by itself a minute or two after a change is merged on GitHub.</p>
+  <p>Next step: open this repo in <strong>Claude Code</strong> and ask it to replace this page with something fun.</p>
+  <p><small>Page loaded at <span id="when">…</span></small></p>
+</main>
+<script>
+  document.getElementById("when").textContent = new Date().toLocaleString();
+</script>
+</body>
+</html>
