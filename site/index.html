@@ -2,40 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hello from my Pi</title>
-<style>
-  :root { --bg:#f4f1ec; --card:#fffdf9; --ink:#2b2a28; --muted:#706b63; --accent:#6c8ebf; --accent2:#c89fb8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#16181d; --card:#1f232a; --ink:#e9e6e1; --muted:#a29d95; --accent:#8fb0e0; --accent2:#d9b3cb; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
-         font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:16px; }
-  main { max-width:560px; width:100%; background:var(--card); border-radius:20px; padding:28px 24px;
-         box-shadow:0 10px 40px rgba(0,0,0,.08); text-align:center; }
-  h1 { font-size:26px; margin:8px 0 4px; }
-  p { color:var(--muted); margin:8px 0; }
-  .dots { display:flex; justify-content:center; gap:12px; margin:18px 0 6px; }
-  .dot { width:18px; height:18px; border-radius:50%; background:var(--accent); animation:breathe 4s ease-in-out infinite; }
-  .dot:nth-child(2) { background:var(--accent2); animation-delay:.6s; }
-  .dot:nth-child(3) { animation-delay:1.2s; }
-  @keyframes breathe { 0%,100% { transform:scale(.7); opacity:.55; } 50% { transform:scale(1.25); opacity:1; } }
-  @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
-  code { background:rgba(127,127,127,.15); padding:1px 6px; border-radius:6px; font-size:.9em; }
-  small { color:var(--muted); }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f0ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171a20" media="(prefers-color-scheme: dark)">
+<title>Calm Dots</title>
+<!-- Lets you add the game to your phone's home screen like an app -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calm Dots">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-  <h1>Hello from my Raspberry Pi 👋</h1>
-  <p>This page is served by a tiny computer at home. It updates by itself a minute or two after a change is merged on GitHub.</p>
-  <p>Next step: open this repo in <strong>Claude Code</strong> and ask it to replace this page with something fun.</p>
-  <p><small>Page loaded at <span id="when">…</span></small></p>
+<main class="app">
+  <header class="top">
+    <h1 id="level">Level 1</h1>
+    <p class="scores"><span>Score <strong id="score">0</strong></span> · <span>Best <strong id="best">0</strong></span></p>
+    <div class="pips" id="pips" aria-label="Round 1 of 3"></div>
+  </header>
+
+  <section class="target-card" aria-labelledby="target-title">
+    <h2 id="target-title">Match this</h2>
+    <div class="grid target" id="target" role="img" aria-label="Target pattern"></div>
+  </section>
+
+  <p class="message" id="message" aria-live="polite">Tap a dot to change its colour.</p>
+
+  <div class="grid board" id="board"></div>
+
+  <footer>
+    <button type="button" class="quiet" id="sound-btn">♪ Sound off</button>
+    <button type="button" class="quiet" id="restart">Start over</button>
+  </footer>
 </main>
-<script>
-  document.getElementById("when").textContent = new Date().toLocaleString();
-</script>
+
+<dialog id="sound-panel" aria-labelledby="sound-title">
+  <form method="dialog" class="sound-form">
+    <h2 id="sound-title">Sound</h2>
+    <p class="hint">Turn your phone's volume down first. Music starts quietly and fades in slowly.</p>
+    <fieldset class="tracks">
+      <legend>Music</legend>
+      <label><input type="radio" name="track" value="off" checked> Off</label>
+      <label><input type="radio" name="track" value="pads"> Soft pads</label>
+      <label><input type="radio" name="track" value="chimes"> Gentle chimes</label>
+      <label><input type="radio" name="track" value="waves"> Ocean waves</label>
+    </fieldset>
+    <label class="volume-row" for="volume"><span>Volume</span> <output id="volume-value">20%</output></label>
+    <input type="range" id="volume" min="0" max="100" step="5" value="20">
+    <div class="vol-warning" id="vol-warning" hidden>
+      <p>That's above 30%. Check your phone's own volume is low, so the music isn't a surprise.</p>
+      <div class="warn-buttons" id="warn-buttons" hidden>
+        <button type="button" class="primary" id="play-safe">Play at 30%</button>
+        <button type="button" class="quiet" id="play-anyway">Play anyway</button>
+      </div>
+    </div>
+    <button class="primary done" value="done">Done</button>
+  </form>
+</dialog>
+
+<section class="breathe" id="breathe" hidden aria-live="polite">
+  <p class="breathe-level" id="breathe-level">Level 2</p>
+  <div class="breathe-dot" id="breathe-dot" aria-hidden="true"></div>
+  <p class="breathe-word" id="breathe-word">Breathe in</p>
+  <p class="breathe-count" id="breathe-count">Breath 1 of 3</p>
+</section>
+
+<script src="sound.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

@@ -50,8 +50,8 @@ Then: in your Tailscale admin, remove the Pi from **Machines**, and on GitHub de
 ## If something goes wrong
 | Problem | Try |
 |---|---|
-| Phone can't open the Pi's address | Is Tailscale **on** on the phone? Use the `100.x` address with `:8080`. |
-| Merged, but the page didn't change after 2 minutes | On the Pi: `tail update.log`, or run `bash pi/update.sh` by hand. On the phone: pull to refresh. |
+| Phone can't open the Pi's address | Is Tailscale **on** on the phone? Use the `100.x` address with the project's port (`install.sh` prints it; usually `:8080`). |
+| Merged, but the page didn't change | On the Pi, run `bash pi/update.sh` in the repo folder. On the phone: pull to refresh. |
 | `install.sh` says it can't talk to Docker | Log out and back in to the Pi (docker group). |
 | Claude Code doesn't list her repo | In Claude Code's GitHub connection settings, give the Claude GitHub app access to that repo. |
 | Page is blank after a change | Ask Claude Code: "The page is blank on my iPhone. Please find and fix the error." |

@@ -1,0 +1,211 @@
+/* Calm Dots: soft colours for light mode, with dark-mode versions below. */
+:root {
+  --bg: #f3f0ea;
+  --card: #fffdf9;
+  --ink: #2f2d2a;
+  --muted: #6b665e;
+  --empty: #e4dfd6;
+  --ring: rgba(60, 50, 40, .18);
+  /* The pastel dot colours */
+  --c1: #f4b6c2; /* pink */
+  --c2: #a8d0e6; /* blue */
+  --c3: #b5e2c4; /* green */
+  --c4: #f7dc96; /* yellow */
+  --c5: #cdb4f0; /* lavender */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171a20;
+    --card: #20242c;
+    --ink: #ebe7e1;
+    --muted: #a8a299;
+    --empty: #2e333d;
+    --ring: rgba(255, 255, 255, .16);
+    --c1: #e8a3b1;
+    --c2: #93bfd8;
+    --c3: #9ed1ae;
+    --c4: #e9cd84;
+    --c5: #b9a0e0;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  max-width: 480px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.top h1 { font-size: 28px; font-weight: 600; margin: 4px 0 0; }
+.scores { margin: 2px 0 8px; color: var(--muted); }
+.scores strong { color: var(--ink); font-weight: 600; }
+
+/* Three little circles that show which round of the level you're on */
+.pips { display: flex; justify-content: center; gap: 8px; }
+.pip { width: 10px; height: 10px; border-radius: 50%; background: var(--empty); transition: background .4s; }
+.pip.done { background: var(--c5); }
+
+.target-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 12px 20px 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .06);
+}
+.target-card h2 { font-size: 15px; font-weight: 500; color: var(--muted); margin: 0 0 10px; }
+
+.message { margin: 0; min-height: 1.5em; color: var(--muted); }
+
+/* Grids of dots. --cols is set from JavaScript. */
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 2), auto); justify-content: center; }
+.target { gap: 8px; }
+.board { gap: 16px; margin: 6px 0 10px; }
+
+.mini, .dot {
+  border-radius: 50%;
+  background: var(--empty);
+  box-shadow: inset 0 0 0 1.5px var(--ring);
+}
+.mini { width: 24px; height: 24px; }
+
+.dot {
+  width: 68px; height: 68px;
+  border: 0; padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .25s ease, transform .2s ease;
+}
+.dot.empty { background: transparent; box-shadow: inset 0 0 0 2px var(--ring); }
+.dot:active { transform: scale(.93); }
+.dot:focus-visible { outline: 3px solid var(--c2); outline-offset: 4px; }
+
+/* Bigger boards get slightly smaller dots so they fit on a phone */
+.board[data-count="12"] .dot { width: 60px; height: 60px; }
+
+/* Gentle movement (from level 4): dots drift softly around their spot */
+.board.moving .dot { animation: drift var(--dur, 6s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
+.board.moving { --amp: 4px; }
+.board.moving.more { --amp: 7px; }
+@keyframes drift {
+  0%   { translate: 0 0; }
+  33%  { translate: var(--amp) calc(var(--amp) * -1); }
+  66%  { translate: calc(var(--amp) * -1) calc(var(--amp) * .6); }
+  100% { translate: calc(var(--amp) * .5) var(--amp); }
+}
+
+/* Soft glow when a round is complete */
+.board.celebrate .dot { animation: glow 1.2s ease-in-out; }
+@keyframes glow {
+  0%, 100% { transform: scale(1); box-shadow: inset 0 0 0 1.5px var(--ring); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 10px color-mix(in srgb, var(--c5) 30%, transparent); }
+}
+
+footer { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+button.quiet {
+  font: inherit; font-size: 15px;
+  color: var(--muted);
+  background: transparent;
+  border: 1.5px solid var(--ring);
+  border-radius: 999px;
+  padding: 12px 22px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+button.primary {
+  font: inherit; font-size: 16px; font-weight: 600;
+  color: #24262b;               /* dark text on a pastel button reads well in light and dark mode */
+  background: var(--c2);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+/* The Sound panel */
+#sound-panel {
+  width: min(92vw, 400px);
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+}
+#sound-panel::backdrop { background: rgba(20, 20, 30, .35); }
+.sound-form { display: flex; flex-direction: column; gap: 12px; padding: 20px; text-align: left; }
+.sound-form h2 { margin: 0; font-size: 22px; font-weight: 600; }
+.hint { margin: 0; color: var(--muted); font-size: 15px; }
+.tracks { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tracks legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.tracks label {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 0 14px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--ring);
+  cursor: pointer;
+}
+.tracks label:has(input:checked) { box-shadow: inset 0 0 0 2.5px var(--c5); }
+.tracks input { width: 22px; height: 22px; margin: 0; accent-color: #8a6fc4; }
+.volume-row { display: flex; justify-content: space-between; font-weight: 600; margin-top: 4px; }
+#volume { width: 100%; height: 44px; margin: 0; accent-color: #8a6fc4; }
+.vol-warning {
+  background: color-mix(in srgb, var(--c4) 35%, var(--card));
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.vol-warning p { margin: 0; font-size: 15px; }
+.warn-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.warn-buttons[hidden], .vol-warning[hidden] { display: none; }
+.done { align-self: stretch; margin-top: 4px; }
+
+/* The Breathe screen between levels */
+.breathe {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
+}
+.breathe[hidden] { display: none; }
+.breathe-level { font-size: 24px; font-weight: 600; margin: 0 0 30px; }
+.breathe-dot {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--c2), var(--c5));
+  transform: scale(.45);
+}
+.breathe.running .breathe-dot { animation: breathe 8s ease-in-out 3; }
+@keyframes breathe {
+  0%, 100% { transform: scale(.45); }
+  50% { transform: scale(1); }
+}
+.breathe-word { font-size: 22px; margin: 30px 0 0; }
+.breathe-count { color: var(--muted); margin: 0; }
+
+/* Respect "reduce motion": no drifting, no growing or glowing — just soft fades */
+@media (prefers-reduced-motion: reduce) {
+  .dot, .pip { transition: none; }
+  .dot:active { transform: none; }
+  .board.moving .dot { animation: none; }
+  .board.celebrate .dot { animation: none; }
+  .breathe-dot { transform: none; opacity: .5; }
+  .breathe.running .breathe-dot { animation: breathe-fade 8s ease-in-out 3; }
+  @keyframes breathe-fade { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+}

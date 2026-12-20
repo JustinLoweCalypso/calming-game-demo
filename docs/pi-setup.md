@@ -104,7 +104,7 @@ sudo apt install -y git && git config --global user.name "<Name>" && git config 
 ## Kiosk: show a page full-screen on a TV (desktop edition only)
 Plug in HDMI (use the port next to the power socket, HDMI0). Then on the Pi:
 1. `sudo raspi-config` → **System Options → Boot / Auto Login → Desktop Autologin**. Then **Display Options → Screen Blanking → No**.
-2. Make the browser open the page full-screen at login:
+2. Make the browser open the page full-screen at login. Use your project's port if it isn't 8080 (`install.sh` prints it):
    ```bash
    mkdir -p ~/.config/labwc && echo 'chromium --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble http://localhost:8080 &' >> ~/.config/labwc/autostart
    ```
